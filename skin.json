@@ -1,0 +1,12 @@
+{
+  "skin": true,
+  "shape": "system",
+  "outlineWidth": 2,
+  "fill": "#000000",
+  "outline": "#FFFFFF",
+  "scale": 1.25,
+  "shadow": true,
+  "ripples": true,
+  "clickFx": "thin",
+  "screenFlash": true
+}
