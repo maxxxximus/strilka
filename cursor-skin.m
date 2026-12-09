@@ -2319,7 +2319,10 @@ int main(int argc, char **argv) {
 
     BlockCursorChanges(getenv("CURSOR_SKIN_DEBUG") != NULL);
     NSApplication *app = NSApplication.sharedApplication;
-    app.activationPolicy = NSApplicationActivationPolicyAccessory;
+    // Prohibited, not Accessory: an accessory app that orders a window front
+    // becomes the frontmost application, so the app under the pointer turns
+    // inactive and loses its tooltips and key-window hover (SHIPIT, 2026-12-09).
+    app.activationPolicy = NSApplicationActivationPolicyProhibited;
     CGSConnectionID cid = pMainConn();
     pSetConnProp(cid, cid, CFSTR("SetsCursorInBackground"), kCFBooleanTrue);
 
